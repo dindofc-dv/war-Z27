@@ -17,10 +17,10 @@ body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 20%,#0c2
 .prize p{margin:6px 0;font-weight:700}
 .times{display:flex;gap:10px;margin-top:14px}
 .times div{flex:1;background:#00000055;border:1px solid #ffffff66;border-radius:14px;padding:10px;font-weight:900}
-input{width:100%;padding:17px;border-radius:14px;border:2px solid #155e75;background:#0f172acc;color:#fff;font-size:19px;text-align:center;outline:none}
+input{width:100%;padding:17px;border-radius:14px;border:2px solid #155e75;background:#0f172acc;color:#fff;font-size:19px;text-align:center;outline:none;margin-top:10px}
 button{width:100%;margin-top:12px;background:linear-gradient(180deg,#fb923c,#ea580c);color:#fff;border:0;border-radius:14px;padding:17px;font-size:19px;font-weight:900;cursor:pointer}
 #msg{min-height:22px;margin-top:12px;color:#fca5a5;font-weight:700}
-.loc{background:#0f172acc;border:1px solid #155e75;border-radius:18px;padding:16px;margin-top:8px;color:#bae6fd}
+.loc{background:#0f172acc;border:1px solid #155e75;border-radius:18px;padding:16px;margin-top:14px;color:#bae6fd}
 .loc b{color:#fff}
 #home{display:none}
 .card{background:#0f172acc;border:1px solid #155e75;border-radius:18px;padding:20px;margin:14px 0}
@@ -36,17 +36,21 @@ button{width:100%;margin-top:12px;background:linear-gradient(180deg,#fb923c,#ea5
 <div class="times"><div>☀️ HOJE<br>10h</div><div>🌙 HOJE<br>20h</div></div>
 </div>
 <div id="login">
+<input id="nome" placeholder="Seu primeiro nome" autocomplete="given-name">
 <input id="cpf" inputmode="numeric" placeholder="Digite seu CPF" maxlength="14">
 <button onclick="entrar()">ENTRAR</button>
 <div id="msg"></div>
 </div>
 <div id="home">
-<div class="card"><b id="ola"></b><p>Você entrou! 🎉</p></div>
+<div class="card"><b id="ola"></b><p>Você entrou! 🎉<br>Se ganhar, o Pix cai no seu CPF.</p></div>
 <button onclick="alert('Pagamento vem na próxima etapa!')">🎟️ PARTICIPAR POR R$ 5</button>
 </div>
 <div class="loc">📍 <b>Localização em tempo real grátis</b><br>Compartilhe com quem você confia e rode tranquilo.</div>
 <script>
 const cpf=document.getElementById("cpf");
+const nome=document.getElementById("nome");
+nome.value=localStorage.getItem("nome")||"";
+cpf.value=localStorage.getItem("cpf")||"";
 cpf.oninput=()=>{
   let v=cpf.value.replace(/\\D/g,"").slice(0,11);
   v=v.replace(/(\\d{3})(\\d)/,"$1.$2").replace(/(\\d{3})(\\d)/,"$1.$2").replace(/(\\d{3})(\\d{1,2})$/,"$1-$2");
@@ -63,14 +67,20 @@ function cpfValido(c){
   return true;
 }
 function entrar(){
+  const n=nome.value.trim().split(" ")[0];
+  if(n.length<2){
+    document.getElementById("msg").innerText="Digita seu primeiro nome aí.";
+    return;
+  }
   if(!cpfValido(cpf.value)){
     document.getElementById("msg").innerText="CPF inválido, confere aí.";
     return;
   }
+  localStorage.setItem("nome",n);
   localStorage.setItem("cpf",cpf.value);
   document.getElementById("login").style.display="none";
   document.getElementById("home").style.display="block";
-  document.getElementById("ola").innerText="Fala, motoboy! 🏍️";
+  document.getElementById("ola").innerText="Fala, "+n+"! 🏍️";
 }
 </script></body></html>`;
 
