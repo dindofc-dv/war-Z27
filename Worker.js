@@ -8,10 +8,13 @@ const HTML = `<!doctype html>
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:#070b14;color:#fff;font-family:system-ui,Arial,sans-serif}
 .wrap{max-width:460px;margin:0 auto;padding:22px 18px 34px}
-#telaLogin{min-height:100vh;background:linear-gradient(180deg,#070b14cc 0%,#070b1455 38%,#070b14e6 78%),url("https://raw.githubusercontent.com/dindofc-dv/war-Z27/main/IMG-20261228-WA0122.webp") center/cover no-repeat;display:flex;flex-direction:column;justify-content:flex-end;padding:28px 22px 42px}
+#telaLogin{min-height:100vh;background:linear-gradient(180deg,#070b14d9 0%,#070b1455 42%,#070b14e6 80%),url("https://raw.githubusercontent.com/dindofc-dv/war-Z27/main/IMG-20261228-WA0122.webp") center/cover no-repeat;display:flex;flex-direction:column;padding:44px 22px 42px}
 .logo{font-size:58px;font-weight:900;letter-spacing:5px;text-align:center;color:#22d3ee;text-shadow:0 0 8px #22d3ee,0 0 22px #0891b2,0 0 44px #0891b2}
 .logo span{color:#f97316;text-shadow:0 0 8px #fb923c,0 0 22px #ea580c,0 0 44px #ea580c}
 .sub{font-size:16px;font-weight:800;letter-spacing:11px;text-align:center;color:#e2e8f0;text-shadow:0 2px 10px #000;margin-top:4px}
+.fraseLogin{margin:26px 4px 0;text-align:center;font-size:26px;font-weight:900;line-height:1.4;text-shadow:0 3px 14px #000}
+.fraseLogin b{color:#22ff88;text-shadow:0 0 12px #22ff8888}
+#passoCpf,#passoNome{margin-top:auto}
 input{width:100%;padding:17px;border-radius:16px;border:1px solid #155e75;background:#070b14d9;color:#fff;font-size:18px;text-align:center;outline:none;margin-top:16px}
 input:focus{border-color:#22d3ee;box-shadow:0 0 16px #0891b288}
 button{width:100%;margin-top:14px;background:linear-gradient(180deg,#fb923c,#ea580c);color:#fff;border:0;border-radius:16px;padding:18px;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 10px 26px #ea580c66}
@@ -38,6 +41,7 @@ button:active{transform:scale(.98)}
 <div id="telaLogin">
 <div class="logo">WAR<span>Z</span></div>
 <div class="sub">MOTORS</div>
+<p class="fraseLogin">E se <b>1 corrida</b> pagasse sua diária inteira?</p>
 <div id="passoCpf">
 <input id="cpf" inputmode="numeric" placeholder="Digite seu CPF" maxlength="14">
 <button onclick="continuar()">CONTINUAR</button>
