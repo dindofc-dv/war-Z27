@@ -22,21 +22,25 @@ button:active{transform:scale(.98)}
 #msg{min-height:22px;margin-top:12px;color:#fca5a5;font-weight:700;text-align:center;text-shadow:0 2px 8px #000}
 #home,#passoNome{display:none}
 .perfil{display:flex;align-items:center;gap:14px;padding:6px 2px 18px}
-.avatar{width:60px;height:60px;border-radius:50%;background:#0f172a;border:2px solid #22d3ee;box-shadow:0 0 14px #0891b288;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#22d3ee;flex-shrink:0}
-.avatar span{color:#f97316}
+.avatar{width:62px;height:62px;border-radius:50%;border:2px solid #22d3ee;box-shadow:0 0 14px #0891b288;flex-shrink:0;background:url("https://raw.githubusercontent.com/dindofc-dv/war-Z27/main/IMG-20261228-WA0130.webp") center/cover no-repeat}
 .perfil h2{margin:0;font-size:23px}
 .perfil p{margin:2px 0 0;color:#7dd3fc;font-size:14px;font-weight:700}
-.card{background:linear-gradient(165deg,#f97316,#dc2626);border-radius:26px;padding:26px 20px 22px;text-align:center;box-shadow:0 18px 40px #dc262655}
-.tag{display:inline-block;background:#00000055;border:1px solid #ffffff55;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:900;letter-spacing:2px}
-.valor{font-size:74px;font-weight:900;line-height:1.05;margin:10px 0 2px;letter-spacing:-1px}
+.card{background:linear-gradient(180deg,#00000033 0%,#dc262655 55%,#7f1d1dcc 100%),url("https://raw.githubusercontent.com/dindofc-dv/war-Z27/main/IMG-20261228-WA0129.webp") center/cover no-repeat;border:1px solid #fb923c88;border-radius:28px;padding:26px 20px 22px;text-align:center;box-shadow:0 0 24px #f9731655,0 18px 40px #dc262655}
+.tag{display:inline-block;background:#00000066;border:1px solid #ffffff66;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:900;letter-spacing:2px}
+.valor{font-size:78px;font-weight:900;line-height:1.05;margin:10px 0 2px;letter-spacing:-1px;text-shadow:0 4px 24px #000000aa}
 .valor small{font-size:34px;vertical-align:top}
-.frase{font-size:17px;font-weight:700;line-height:1.45;margin:8px 6px 0}
-.linhas{background:#00000045;border-radius:18px;padding:14px 16px;margin-top:18px;text-align:left;font-weight:700;line-height:2}
+.frase{font-size:17px;font-weight:700;line-height:1.45;margin:8px 6px 0;text-shadow:0 2px 10px #000}
+.linhas{background:#00000059;border:1px solid #ffffff33;backdrop-filter:blur(6px);border-radius:18px;padding:14px 16px;margin-top:18px;text-align:left;font-weight:700;line-height:2}
 .linhas b{color:#22ff88}
-.relogio{margin-top:14px;background:#070b14;border-radius:18px;padding:14px;font-weight:800;font-size:14px;letter-spacing:1px;color:#cbd5e1}
-.relogio span{display:block;font-size:40px;font-weight:900;color:#22ff88;letter-spacing:4px;margin-top:2px}
-#vezes{margin:16px 0 0;font-weight:700;color:#ffe4e6}
+.relogio{margin-top:14px;background:#070b14e6;border:1px solid #22ff8844;border-radius:18px;padding:14px;font-weight:800;font-size:14px;letter-spacing:1px;color:#cbd5e1}
+.relogio span{display:block;font-size:40px;font-weight:900;color:#22ff88;letter-spacing:4px;margin-top:2px;text-shadow:0 0 16px #22ff8866}
+#vezes{margin:16px 0 0;font-weight:700;color:#ffe4e6;text-shadow:0 2px 8px #000}
 .rodape{text-align:center;color:#64748b;font-size:13px;margin-top:18px;line-height:1.6}
+#pagamento{display:none;position:fixed;inset:0;background:#070b14f2;z-index:10;padding:40px 22px;text-align:center}
+#pagamento h2{font-size:26px;margin:0}
+#tempoPix{font-size:64px;font-weight:900;color:#22ff88;letter-spacing:4px;margin:14px 0}
+#pagamento p{color:#cbd5e1;font-weight:700;line-height:1.5}
+.cancelar{background:none;box-shadow:none;color:#94a3b8}
 </style></head><body>
 <div id="telaLogin">
 <div class="logo">WAR<span>Z</span></div>
@@ -55,7 +59,7 @@ button:active{transform:scale(.98)}
 </div>
 <div id="home"><div class="wrap">
 <div class="perfil">
-<div class="avatar">W<span>Z</span></div>
+<div class="avatar"></div>
 <div><h2 id="ola"></h2><p>WARZ - Motors • Motoboy</p></div>
 </div>
 <div class="card">
@@ -66,17 +70,25 @@ button:active{transform:scale(.98)}
 Diária rodando 12h &nbsp;→&nbsp; R$150<br>
 Aqui &nbsp;→&nbsp; <b>R$200 por só R$5</b>
 </div>
-<div class="relogio">PRÓXIMO SORTEIO EM<span id="contagem">--:--:--</span></div>
+<div class="relogio">VOCÊ PODE IR PRA CASA EM<span id="contagem">--:--:--</span></div>
 <p id="vezes">Você ainda não participou hoje.</p>
 </div>
 <button onclick="participar()">PARTICIPAR POR R$ 5</button>
 <p class="rodape">2 sorteios por dia • Prêmio pago no Pix<br>Boa sorte, guerreiro!</p>
 </div></div>
+<div id="pagamento">
+<h2>Paga o Pix pra garantir sua vaga</h2>
+<div id="tempoPix">02:00</div>
+<p>O QR Code entra aqui na próxima etapa.<br>Pagou, tá concorrendo aos R$200.</p>
+<button onclick="jaPaguei()">JÁ PAGUEI</button>
+<button class="cancelar" onclick="fecharPix()">Cancelar</button>
+</div>
 <script>
 const HORARIOS=[13,20];
 const cpf=document.getElementById("cpf");
 const nome=document.getElementById("nome");
 let participacoes=Number(localStorage.getItem("participacoes")||0);
+let timerPix=null;
 function tick(){
   const agora=new Date();
   let alvo=null;
@@ -139,10 +151,27 @@ function cadastrar(){
   entrar(n);
 }
 function participar(){
+  document.getElementById("pagamento").style.display="block";
+  let s=120;
+  const el=document.getElementById("tempoPix");
+  el.innerText="02:00";
+  clearInterval(timerPix);
+  timerPix=setInterval(()=>{
+    s--;
+    el.innerText=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+    if(s<=0){fecharPix();alert("Tempo esgotado. Clica em participar de novo.")}
+  },1000);
+}
+function fecharPix(){
+  clearInterval(timerPix);
+  document.getElementById("pagamento").style.display="none";
+}
+function jaPaguei(){
+  fecharPix();
   participacoes++;
   localStorage.setItem("participacoes",participacoes);
   mostrarVezes();
-  alert("Pagamento vem na próxima etapa. Boa sorte!");
+  alert("Boa sorte, guerreiro!");
 }
 </script></body></html>`;
 
