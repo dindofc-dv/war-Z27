@@ -2,25 +2,39 @@ export default {
   async fetch(request) {
     const url = new URL(request.url);
 
+    if (url.pathname === "/icon.svg") {
+      return new Response(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+          <rect width="512" height="512" rx="90" fill="#0284c7"/>
+          <text x="256" y="350" font-family="Arial" font-size="300" font-weight="900" fill="#ffffff" text-anchor="middle">W</text>
+        </svg>`,
+        { headers: { "content-type": "image/svg+xml" } }
+      );
+    }
+
     if (url.pathname === "/manifest.webmanifest") {
       return Response.json({
         name: "WARZ",
         short_name: "WARZ",
+        id: "/",
         start_url: "/",
         scope: "/",
         display: "standalone",
         background_color: "#020617",
         theme_color: "#020617",
+        prefer_related_applications: false,
         icons: [
-          { src: "https://placehold.co/192x192/0284c7/ffffff/png?text=W", sizes: "192x192", type: "image/png" },
-          { src: "https://placehold.co/512x512/0284c7/ffffff/png?text=W", sizes: "512x512", type: "image/png" }
+          { src: "/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },
+          { src: "/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "maskable" }
         ]
       });
     }
 
     if (url.pathname === "/sw.js") {
       return new Response(
-        "self.addEventListener('fetch',e=>{e.respondWith(fetch(e.request))})",
+        "self.addEventListener('install',e=>{self.skipWaiting()});" +
+        "self.addEventListener('activate',e=>{e.waitUntil(clients.claim())});" +
+        "self.addEventListener('fetch',e=>{e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)))})",
         { headers: { "content-type": "application/javascript" } }
       );
     }
@@ -30,6 +44,7 @@ export default {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>WARZ</title>
 <link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg">
 <meta name="theme-color" content="#020617">
 <style>
 *{box-sizing:border-box}
@@ -48,6 +63,7 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js");
 window.addEventListener("beforeinstallprompt",e=>{
   e.preventDefault();
   promptInstall=e;
+  document.getElementById("msg").innerText="Pronto pra instalar, toca no botão.";
 });
 document.getElementById("install").onclick=async()=>{
   if(promptInstall){
@@ -58,7 +74,7 @@ document.getElementById("install").onclick=async()=>{
     promptInstall=null;
   }else{
     document.getElementById("msg").innerText=
-      "Toca nos três pontinhos ⋮ do Chrome, depois em 'Adicionar à tela inicial' ou 'Instalar aplicativo'.";
+      "Espera uns segundinhos nessa tela e toca de novo. Se não for, toca nos três pontinhos ⋮ e procura 'Instalar aplicativo'.";
   }
 };
 window.addEventListener("appinstalled",()=>{
