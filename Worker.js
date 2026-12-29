@@ -15,42 +15,64 @@ body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 20%,#0c2
 .prize small{font-weight:900;letter-spacing:2px}
 .prize h1{margin:6px 0;font-size:58px;line-height:1;text-shadow:0 3px 0 #7c2d12}
 .prize p{margin:6px 0;font-weight:700}
-.times{display:flex;gap:10px;margin-top:14px}
-.times div{flex:1;background:#00000055;border:1px solid #ffffff66;border-radius:14px;padding:10px;font-weight:900}
 input{width:100%;padding:17px;border-radius:14px;border:2px solid #155e75;background:#0f172acc;color:#fff;font-size:19px;text-align:center;outline:none;margin-top:10px}
 button{width:100%;margin-top:12px;background:linear-gradient(180deg,#fb923c,#ea580c);color:#fff;border:0;border-radius:14px;padding:17px;font-size:19px;font-weight:900;cursor:pointer}
 #msg{min-height:22px;margin-top:12px;color:#fca5a5;font-weight:700}
 .loc{background:#0f172acc;border:1px solid #155e75;border-radius:18px;padding:16px;margin-top:14px;color:#bae6fd}
 .loc b{color:#fff}
-#home{display:none}
-.card{background:#0f172acc;border:1px solid #155e75;border-radius:18px;padding:20px;margin:14px 0}
+#home,#passoNome{display:none}
+.perfil{display:flex;align-items:center;gap:14px;background:#0f172acc;border:1px solid #155e75;border-radius:20px;padding:16px;text-align:left}
+.avatar{width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#0ea5e9,#082f49);border:3px solid #22d3ee;display:flex;align-items:center;justify-content:center;font-size:36px;flex-shrink:0}
+.perfil h2{margin:0;font-size:24px}
+.perfil p{margin:3px 0 0;color:#7dd3fc;font-weight:700}
+.feed{background:#0f172acc;border:1px solid #155e75;border-radius:18px;padding:16px;margin-top:14px;text-align:left}
+.feed h3{margin:0 0 10px}
+.feed p{margin:8px 0;color:#bae6fd}
+.feed b{color:#fbbf24}
 </style></head><body>
+<div id="telaLogin">
 <div class="logo">WAR<span>Z</span></div>
 <div class="sub">MOTORS</div>
 <div class="moto">🏍️💨</div>
 <div class="prize">
-<small>🔥 2 SORTEIOS POR DIA 🔥</small>
+<small>🔥 SORTEIO NO PIX 🔥</small>
 <h1>R$ 200</h1>
-<p>NO PIX EM CADA SORTEIO!</p>
-<p>Participe quantas vezes quiser.<br>Quanto mais participa, mais chances!</p>
-<div class="times"><div>☀️ HOJE<br>10h</div><div>🌙 HOJE<br>20h</div></div>
+<p>Entrou, pagou, boa sorte! 🍀</p>
+<p>Participe quantas vezes quiser.</p>
 </div>
-<div id="login">
-<input id="nome" placeholder="Seu primeiro nome" autocomplete="given-name">
+<div id="passoCpf">
 <input id="cpf" inputmode="numeric" placeholder="Digite seu CPF" maxlength="14">
-<button onclick="entrar()">ENTRAR</button>
+<button onclick="continuar()">CONTINUAR</button>
+</div>
+<div id="passoNome">
+<p style="font-weight:700">Primeira vez aqui? 😄<br>Qual seu primeiro nome?</p>
+<input id="nome" placeholder="Seu primeiro nome" autocomplete="given-name">
+<button onclick="cadastrar()">ENTRAR</button>
+</div>
 <div id="msg"></div>
 </div>
 <div id="home">
-<div class="card"><b id="ola"></b><p>Você entrou! 🎉<br>Se ganhar, o Pix cai no seu CPF.</p></div>
-<button onclick="alert('Pagamento vem na próxima etapa!')">🎟️ PARTICIPAR POR R$ 5</button>
+<div class="perfil">
+<div class="avatar">🏍️</div>
+<div><h2 id="ola"></h2><p>WARZ - Motors • Motoboy</p></div>
+</div>
+<div class="prize">
+<small>🔥 SORTEIO NO PIX 🔥</small>
+<h1>R$ 200</h1>
+<p>Entrou, pagou, boa sorte! 🍀</p>
+<p id="vezes">Você ainda não participou hoje.</p>
+</div>
+<button onclick="participar()">🎟️ PARTICIPAR POR R$ 5</button>
+<div class="feed">
+<h3>🏆 Últimos ganhadores</h3>
+<p>Aguardando o primeiro ganhador... pode ser você! 👀</p>
 </div>
 <div class="loc">📍 <b>Localização em tempo real grátis</b><br>Compartilhe com quem você confia e rode tranquilo.</div>
+</div>
 <script>
 const cpf=document.getElementById("cpf");
 const nome=document.getElementById("nome");
-nome.value=localStorage.getItem("nome")||"";
-cpf.value=localStorage.getItem("cpf")||"";
+let participacoes=Number(localStorage.getItem("participacoes")||0);
 cpf.oninput=()=>{
   let v=cpf.value.replace(/\\D/g,"").slice(0,11);
   v=v.replace(/(\\d{3})(\\d)/,"$1.$2").replace(/(\\d{3})(\\d)/,"$1.$2").replace(/(\\d{3})(\\d{1,2})$/,"$1-$2");
@@ -66,21 +88,40 @@ function cpfValido(c){
   }
   return true;
 }
-function entrar(){
-  const n=nome.value.trim().split(" ")[0];
-  if(n.length<2){
-    document.getElementById("msg").innerText="Digita seu primeiro nome aí.";
-    return;
-  }
-  if(!cpfValido(cpf.value)){
-    document.getElementById("msg").innerText="CPF inválido, confere aí.";
-    return;
-  }
+function erro(t){document.getElementById("msg").innerText=t}
+function mostrarVezes(){
+  document.getElementById("vezes").innerText=participacoes>0
+    ?"Você já participou "+participacoes+"x. Boa sorte! 🍀"
+    :"Você ainda não participou hoje.";
+}
+function entrar(n){
   localStorage.setItem("nome",n);
   localStorage.setItem("cpf",cpf.value);
-  document.getElementById("login").style.display="none";
+  document.getElementById("telaLogin").style.display="none";
   document.getElementById("home").style.display="block";
-  document.getElementById("ola").innerText="Fala, "+n+"! 🏍️";
+  document.getElementById("ola").innerText="Fala, "+n+"!";
+  mostrarVezes();
+}
+function continuar(){
+  erro("");
+  if(!cpfValido(cpf.value)){erro("CPF inválido, confere aí.");return}
+  const salvoCpf=localStorage.getItem("cpf");
+  const salvoNome=localStorage.getItem("nome");
+  if(salvoCpf===cpf.value&&salvoNome){entrar(salvoNome);return}
+  document.getElementById("passoCpf").style.display="none";
+  document.getElementById("passoNome").style.display="block";
+  nome.focus();
+}
+function cadastrar(){
+  const n=nome.value.trim().split(" ")[0];
+  if(n.length<2){erro("Digita seu primeiro nome aí.");return}
+  entrar(n);
+}
+function participar(){
+  participacoes++;
+  localStorage.setItem("participacoes",participacoes);
+  mostrarVezes();
+  alert("Pagamento vem na próxima etapa. Boa sorte! 🍀");
 }
 </script></body></html>`;
 
