@@ -38,6 +38,14 @@ button:active{transform:scale(.98)}
 .relogio{margin-top:14px;background:#070b14f2;border:1px solid #22ff8859;border-radius:20px;padding:16px;text-align:center;font-weight:900;font-size:14px;letter-spacing:2px;color:#e2e8f0}
 .relogio span{display:block;font-size:46px;font-weight:900;color:#22ff88;letter-spacing:5px;margin-top:4px;text-shadow:0 0 18px #22ff8873}
 #vezes{margin:14px 2px 2px;font-weight:800;color:#ffe4e6;text-shadow:0 2px 8px #000;text-align:center}
+.numeros{margin-top:18px;background:#0f172a;border:1px solid #22d3ee55;border-radius:24px;padding:20px;text-align:center}
+.numeros h3{margin:0 0 6px;font-size:20px}
+.numeros p{color:#94a3b8;font-weight:700;margin:0}
+#listaNumeros{margin-top:6px}
+.grupoDia{text-align:left;margin-top:16px}
+.grupoDia h4{margin:0 0 10px;color:#7dd3fc;font-size:16px;letter-spacing:1px}
+.grupoDia .chips{display:flex;flex-wrap:wrap;gap:10px}
+.chipNumero{background:#070b14;border:1px solid #22ff8866;color:#22ff88;font-weight:900;font-size:19px;letter-spacing:2px;border-radius:14px;padding:10px 14px;box-shadow:0 0 14px #22ff8822}
 .indica{margin-top:18px;background:#0f172a;border:1px solid #22ff8855;border-radius:24px;padding:20px;text-align:center;box-shadow:0 0 20px #22ff8822}
 .indica h3{margin:0;font-size:21px;line-height:1.35}
 .indica h3 b{color:#22ff88}
@@ -51,6 +59,12 @@ button:active{transform:scale(.98)}
 #msgPix{min-height:24px;color:#22ff88;font-weight:900}
 .btnVerde{background:linear-gradient(180deg,#22c55e,#15803d);box-shadow:0 10px 26px #16a34a55}
 .cancelar{background:none;box-shadow:none;color:#94a3b8}
+#sucesso{display:none;position:fixed;inset:0;background:#000000cc;z-index:20;align-items:center;justify-content:center;padding:24px}
+.caixaSucesso{background:#0f172a;border:1px solid #22ff8866;border-radius:28px;padding:34px 24px;text-align:center;box-shadow:0 0 34px #22ff8844;max-width:400px;width:100%}
+.caixaSucesso .check{font-size:64px}
+.caixaSucesso h2{margin:10px 0 6px;font-size:28px}
+.caixaSucesso p{color:#cbd5e1;font-weight:700;line-height:1.5;margin:0}
+#numeroSorteado{font-size:44px;font-weight:900;color:#22ff88;letter-spacing:4px;margin:12px 0;text-shadow:0 0 18px #22ff8873}
 </style></head><body>
 <div id="telaLogin">
 <div class="logo">WAR<span>Z</span></div>
@@ -84,6 +98,11 @@ button:active{transform:scale(.98)}
 <p id="vezes">Você ainda não participou hoje.</p>
 </div>
 <button onclick="participar()">PARTICIPAR POR R$ 5</button>
+<div class="numeros">
+<h3>🎟️ Meus números</h3>
+<p id="semNumero">Você ainda não tem número. Participa aí em cima.</p>
+<div id="listaNumeros"></div>
+</div>
 <div class="indica">
 <h3>Indica um amigo e ganha <b>+1 chance grátis</b></h3>
 <p>Pra cada amigo que entrar pelo seu link e participar do sorteio, você ganha mais 1 número. Sem limite de amigos.</p>
@@ -99,6 +118,16 @@ button:active{transform:scale(.98)}
 <p id="msgPix"></p>
 <button onclick="jaPaguei()">JÁ PAGUEI</button>
 <button class="cancelar" onclick="fecharPix()">Cancelar</button>
+</div>
+<div id="sucesso">
+<div class="caixaSucesso">
+<div class="check">✅</div>
+<h2>Número garantido!</h2>
+<p>Seu número da sorte é</p>
+<div id="numeroSorteado">0000000</div>
+<p>Boa sorte, guerreiro.<br>Resultado sai no horário do relógio.</p>
+<button class="btnVerde" onclick="fecharSucesso()">FECHAR</button>
+</div>
 </div>
 <script>
 const HORARIOS=[13,20];
@@ -129,131 +158,4 @@ function tick(){
   const hh=String(Math.floor(s/3600)).padStart(2,"0");
   const mm=String(Math.floor(s%3600/60)).padStart(2,"0");
   const ss=String(s%60).padStart(2,"0");
-  document.getElementById("contagem").innerText=hh+":"+mm+":"+ss;
-}
-tick();setInterval(tick,1000);
-cpf.oninput=()=>{
-  let v=cpf.value.replace(/\\D/g,"").slice(0,11);
-  v=v.replace(/(\\d{3})(\\d)/,"$1.$2").replace(/(\\d{3})(\\d)/,"$1.$2").replace(/(\\d{3})(\\d{1,2})$/,"$1-$2");
-  cpf.value=v;
-};
-function cpfValido(c){
-  c=c.replace(/\\D/g,"");
-  if(c.length!==11||/^(\\d)\\1+$/.test(c))return false;
-  for(let t=9;t<11;t++){
-    let s=0;
-    for(let i=0;i<t;i++)s+=Number(c[i])*(t+1-i);
-    if(((s*10)%11)%10!==Number(c[t]))return false;
-  }
-  return true;
-}
-function erro(t){document.getElementById("msg").innerText=t}
-function bonito(n){return n.charAt(0).toUpperCase()+n.slice(1).toLowerCase()}
-function mostrarVezes(){
-  document.getElementById("vezes").innerText=participacoes>0
-    ?"Você já tem "+participacoes+" número(s) no sorteio. Boa sorte!"
-    :"Você ainda não participou hoje.";
-}
-function entrar(n){
-  n=bonito(n);
-  localStorage.setItem("nome",n);
-  localStorage.setItem("cpf",cpf.value);
-  meuCodigo();
-  document.getElementById("telaLogin").style.display="none";
-  document.getElementById("home").style.display="block";
-  document.getElementById("ola").innerText="Fala, "+n+"!";
-  mostrarVezes();
-}
-function continuar(){
-  erro("");
-  if(!cpfValido(cpf.value)){erro("CPF inválido, confere aí.");return}
-  const salvoCpf=localStorage.getItem("cpf");
-  const salvoNome=localStorage.getItem("nome");
-  if(salvoCpf===cpf.value&&salvoNome){entrar(salvoNome);return}
-  document.getElementById("passoCpf").style.display="none";
-  document.getElementById("passoNome").style.display="block";
-  nome.focus();
-}
-function cadastrar(){
-  const n=nome.value.trim().split(" ")[0];
-  if(n.length<2){erro("Digita seu primeiro nome aí.");return}
-  entrar(n);
-}
-function compartilhar(){
-  const link=location.origin+"/?ref="+meuCodigo();
-  const texto="E se 1 corrida pagasse sua diária inteira? Entra aí, R$5 pra concorrer a R$200 no Pix: "+link;
-  location.href="https://wa.me/?text="+encodeURIComponent(texto);
-}
-function participar(){
-  document.getElementById("pagamento").style.display="block";
-  document.getElementById("msgPix").innerText="";
-  let s=120;
-  const el=document.getElementById("tempoPix");
-  el.innerText="02:00";
-  clearInterval(timerPix);
-  timerPix=setInterval(()=>{
-    s--;
-    el.innerText=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
-    if(s<=0){fecharPix();alert("Tempo esgotado. Clica em participar de novo.")}
-  },1000);
-}
-async function copiarPix(){
-  const msg=document.getElementById("msgPix");
-  try{
-    await navigator.clipboard.writeText(CODIGO_PIX);
-    msg.innerText="Código copiado! Abre seu banco e cola no Pix copia e cola.";
-  }catch(e){
-    const ta=document.createElement("textarea");
-    ta.value=CODIGO_PIX;
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand("copy");
-    ta.remove();
-    msg.innerText="Código copiado! Abre seu banco e cola no Pix copia e cola.";
-  }
-}
-function fecharPix(){
-  clearInterval(timerPix);
-  document.getElementById("pagamento").style.display="none";
-}
-function jaPaguei(){
-  fecharPix();
-  participacoes++;
-  localStorage.setItem("participacoes",participacoes);
-  mostrarVezes();
-  alert("Número garantido. Boa sorte, guerreiro!");
-}
-</script></body></html>`;
-
-export default {
-  async fetch(request) {
-    const url = new URL(request.url);
-    if (url.pathname === "/.well-known/assetlinks.json") {
-      return Response.json([{
-        relation: ["delegate_permission/common.handle_all_urls"],
-        target: {
-          namespace: "android_app",
-          package_name: "com.warz.play",
-          sha256_cert_fingerprints: ["E5:4E:0E:66:9D:A6:FE:39:D8:80:D9:EB:68:4C:34:B2:D4:1D:4D:06:A1:0B:30:BF:BC:CD:18:37:F7:FC:2D:7F"]
-        }
-      }]);
-    }
-    if (url.pathname === "/manifest.webmanifest") {
-      return Response.json({
-        name: "WARZ - Motors", short_name: "WARZ Motors", id: "/", start_url: "/", scope: "/",
-        display: "standalone", background_color: "#070b14", theme_color: "#070b14",
-        icons: [
-          { src: "https://www.gstatic.com/images/branding/product/2x/chrome_192dp.png", sizes: "192x192", type: "image/png" },
-          { src: "https://www.gstatic.com/images/branding/product/2x/chrome_512dp.png", sizes: "512x512", type: "image/png" }
-        ]
-      });
-    }
-    if (url.pathname === "/sw.js") {
-      return new Response(
-        "addEventListener('install',e=>skipWaiting());addEventListener('fetch',e=>e.respondWith(fetch(e.request)))",
-        { headers: { "content-type": "application/javascript" } }
-      );
-    }
-    return new Response(HTML, { headers: { "content-type": "text/html;charset=utf-8" } });
-  }
-}
+  document.getElementById("contagem
