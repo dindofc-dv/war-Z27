@@ -6,7 +6,7 @@ const HTML = `<!doctype html>
 <meta name="theme-color" content="#070b14">
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:#070b14;color:#fff;font-family:system-ui,Arial,sans-serif}
+body{margin:0;min-height:100vh;background:radial-gradient(600px 400px at 50% -80px,#7c2d1255,transparent),#070b14;color:#fff;font-family:system-ui,Arial,sans-serif}
 .wrap{max-width:460px;margin:0 auto;padding:22px 18px 34px}
 #telaLogin{min-height:100vh;background:linear-gradient(180deg,#070b14d9 0%,#070b1455 42%,#070b14e6 80%),url("https://raw.githubusercontent.com/dindofc-dv/war-Z27/main/IMG-20261228-WA0122.webp") center/cover no-repeat;display:flex;flex-direction:column;padding:44px 22px 42px}
 .logo{font-size:58px;font-weight:900;letter-spacing:5px;text-align:center;color:#22d3ee;text-shadow:0 0 8px #22d3ee,0 0 22px #0891b2,0 0 44px #0891b2}
@@ -17,24 +17,32 @@ body{margin:0;min-height:100vh;background:#070b14;color:#fff;font-family:system-
 #passoCpf,#passoNome{margin-top:auto}
 input{width:100%;padding:17px;border-radius:16px;border:1px solid #155e75;background:#070b14d9;color:#fff;font-size:18px;text-align:center;outline:none;margin-top:16px}
 input:focus{border-color:#22d3ee;box-shadow:0 0 16px #0891b288}
-button{width:100%;margin-top:14px;background:linear-gradient(180deg,#fb923c,#ea580c);color:#fff;border:0;border-radius:16px;padding:18px;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 10px 26px #ea580c66}
+button{width:100%;margin-top:16px;background:linear-gradient(180deg,#fb923c,#ea580c);color:#fff;border:0;border-radius:18px;padding:19px;font-size:19px;font-weight:900;cursor:pointer;box-shadow:0 12px 30px #ea580c66}
 button:active{transform:scale(.98)}
 #msg{min-height:22px;margin-top:12px;color:#fca5a5;font-weight:700;text-align:center;text-shadow:0 2px 8px #000}
 #home,#passoNome{display:none}
 .perfil{display:flex;align-items:center;gap:14px;padding:6px 2px 18px}
 .avatar{width:62px;height:62px;border-radius:50%;border:2px solid #22d3ee;box-shadow:0 0 14px #0891b288;flex-shrink:0;background:url("https://raw.githubusercontent.com/dindofc-dv/war-Z27/main/IMG-20261228-WA0130.webp") center/cover no-repeat}
-.perfil h2{margin:0;font-size:23px}
+.perfil h2{margin:0;font-size:24px}
 .perfil p{margin:2px 0 0;color:#7dd3fc;font-size:14px;font-weight:700}
-.card{background:linear-gradient(180deg,#00000033 0%,#dc262655 55%,#7f1d1dcc 100%),url("https://raw.githubusercontent.com/dindofc-dv/war-Z27/main/IMG-20261228-WA0129.webp") center/cover no-repeat;border:1px solid #fb923c88;border-radius:28px;padding:26px 20px 22px;text-align:center;box-shadow:0 0 24px #f9731655,0 18px 40px #dc262655}
-.tag{display:inline-block;background:#00000066;border:1px solid #ffffff66;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:900;letter-spacing:2px}
-.valor{font-size:78px;font-weight:900;line-height:1.05;margin:10px 0 2px;letter-spacing:-1px;text-shadow:0 4px 24px #000000aa}
-.valor small{font-size:34px;vertical-align:top}
-.frase{font-size:17px;font-weight:700;line-height:1.45;margin:8px 6px 0;text-shadow:0 2px 10px #000}
-.linhas{background:#00000059;border:1px solid #ffffff33;backdrop-filter:blur(6px);border-radius:18px;padding:14px 16px;margin-top:18px;text-align:left;font-weight:700;line-height:2}
-.linhas b{color:#22ff88}
-.relogio{margin-top:14px;background:#070b14e6;border:1px solid #22ff8844;border-radius:18px;padding:14px;font-weight:800;font-size:14px;letter-spacing:1px;color:#cbd5e1}
-.relogio span{display:block;font-size:40px;font-weight:900;color:#22ff88;letter-spacing:4px;margin-top:2px;text-shadow:0 0 16px #22ff8866}
-#vezes{margin:16px 0 0;font-weight:700;color:#ffe4e6;text-shadow:0 2px 8px #000}
+.card{background:linear-gradient(180deg,#00000026 0%,#dc26264d 52%,#450a0ae6 100%),url("https://raw.githubusercontent.com/dindofc-dv/war-Z27/main/IMG-20261228-WA0129.webp") center/cover no-repeat;border:1px solid #fb923caa;border-radius:30px;padding:24px 22px 20px;text-align:left;box-shadow:0 0 28px #f9731666,0 22px 44px #00000088}
+.tag{display:inline-block;background:#00000073;border:1px solid #ffffff73;border-radius:999px;padding:7px 15px;font-size:13px;font-weight:900;letter-spacing:2px}
+.valor{font-size:96px;font-weight:900;line-height:1;margin:14px 0 4px;letter-spacing:-2px;text-shadow:0 6px 28px #000}
+.valor small{font-size:40px;vertical-align:top;letter-spacing:0}
+.frase{font-size:18px;font-weight:800;line-height:1.45;margin:6px 0 0;text-shadow:0 2px 12px #000;max-width:300px}
+.linhas{background:#00000066;border:1px solid #ffffff40;backdrop-filter:blur(8px);border-radius:20px;padding:6px 16px;margin-top:20px}
+.linhas div{display:flex;justify-content:space-between;align-items:center;padding:13px 0;font-weight:800;font-size:16px}
+.linhas div+div{border-top:1px solid #ffffff2e}
+.linhas b{font-size:19px}
+.linhas .verde{color:#22ff88;text-shadow:0 0 12px #22ff8866}
+.relogio{margin-top:14px;background:#070b14f2;border:1px solid #22ff8859;border-radius:20px;padding:16px;text-align:center;font-weight:900;font-size:14px;letter-spacing:2px;color:#e2e8f0}
+.relogio span{display:block;font-size:46px;font-weight:900;color:#22ff88;letter-spacing:5px;margin-top:4px;text-shadow:0 0 18px #22ff8873}
+#vezes{margin:14px 2px 2px;font-weight:800;color:#ffe4e6;text-shadow:0 2px 8px #000;text-align:center}
+.indica{margin-top:18px;background:#0f172a;border:1px solid #22ff8855;border-radius:24px;padding:20px;text-align:center;box-shadow:0 0 20px #22ff8822}
+.indica h3{margin:0;font-size:21px;line-height:1.35}
+.indica h3 b{color:#22ff88}
+.indica p{margin:8px 0 0;color:#cbd5e1;font-weight:700;line-height:1.5}
+.indica button{background:linear-gradient(180deg,#22c55e,#15803d);box-shadow:0 10px 26px #16a34a55}
 .rodape{text-align:center;color:#64748b;font-size:13px;margin-top:18px;line-height:1.6}
 #pagamento{display:none;position:fixed;inset:0;background:#070b14f2;z-index:10;padding:40px 22px;text-align:center}
 #pagamento h2{font-size:26px;margin:0}
@@ -65,16 +73,21 @@ button:active{transform:scale(.98)}
 <div class="card">
 <div class="tag">SORTEIO NO PIX</div>
 <div class="valor"><small>R$</small>200</div>
-<p class="frase">Rodou o dia todo pra fazer a diária?<br>Aqui R$5 pode virar mais que ela.</p>
+<p class="frase">Rodou o dia todo pra fazer a diária? Aqui R$5 pode virar mais que ela.</p>
 <div class="linhas">
-Diária rodando 12h &nbsp;→&nbsp; R$150<br>
-Aqui &nbsp;→&nbsp; <b>R$200 por só R$5</b>
+<div><span>Diária rodando 12h</span><b>R$150</b></div>
+<div><span>Aqui, por só R$5</span><b class="verde">R$200</b></div>
 </div>
 <div class="relogio">VOCÊ PODE IR PRA CASA EM<span id="contagem">--:--:--</span></div>
 <p id="vezes">Você ainda não participou hoje.</p>
 </div>
 <button onclick="participar()">PARTICIPAR POR R$ 5</button>
-<p class="rodape">2 sorteios por dia • Prêmio pago no Pix<br>Boa sorte, guerreiro!</p>
+<div class="indica">
+<h3>Indica um amigo e ganha <b>+1 chance grátis</b></h3>
+<p>Pra cada amigo que entrar pelo seu link e participar do sorteio, você ganha mais 1 número. Sem limite de amigos.</p>
+<button onclick="compartilhar()">COMPARTILHAR NO WHATSAPP</button>
+</div>
+<p class="rodape">Prêmio pago no Pix<br>Boa sorte, guerreiro!</p>
 </div></div>
 <div id="pagamento">
 <h2>Paga o Pix pra garantir sua vaga</h2>
@@ -89,6 +102,8 @@ const cpf=document.getElementById("cpf");
 const nome=document.getElementById("nome");
 let participacoes=Number(localStorage.getItem("participacoes")||0);
 let timerPix=null;
+const ref=new URLSearchParams(location.search).get("ref");
+if(ref)localStorage.setItem("indicadoPor",ref);
 function tick(){
   const agora=new Date();
   let alvo=null;
@@ -123,7 +138,7 @@ function erro(t){document.getElementById("msg").innerText=t}
 function bonito(n){return n.charAt(0).toUpperCase()+n.slice(1).toLowerCase()}
 function mostrarVezes(){
   document.getElementById("vezes").innerText=participacoes>0
-    ?"Você já participou "+participacoes+"x. Boa sorte!"
+    ?"Você já tem "+participacoes+" número(s) no sorteio. Boa sorte!"
     :"Você ainda não participou hoje.";
 }
 function entrar(n){
@@ -150,6 +165,12 @@ function cadastrar(){
   if(n.length<2){erro("Digita seu primeiro nome aí.");return}
   entrar(n);
 }
+function compartilhar(){
+  const codigo=(localStorage.getItem("cpf")||"").replace(/\\D/g,"");
+  const link=location.origin+"/?ref="+codigo;
+  const texto="E se 1 corrida pagasse sua diária inteira? Entra aí, R$5 pra concorrer a R$200 no Pix: "+link;
+  location.href="https://wa.me/?text="+encodeURIComponent(texto);
+}
 function participar(){
   document.getElementById("pagamento").style.display="block";
   let s=120;
@@ -171,7 +192,7 @@ function jaPaguei(){
   participacoes++;
   localStorage.setItem("participacoes",participacoes);
   mostrarVezes();
-  alert("Boa sorte, guerreiro!");
+  alert("Número garantido. Boa sorte, guerreiro!");
 }
 </script></body></html>`;
 
