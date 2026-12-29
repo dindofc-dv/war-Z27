@@ -104,6 +104,14 @@ let participacoes=Number(localStorage.getItem("participacoes")||0);
 let timerPix=null;
 const ref=new URLSearchParams(location.search).get("ref");
 if(ref)localStorage.setItem("indicadoPor",ref);
+function meuCodigo(){
+  let c=localStorage.getItem("codigoIndicacao");
+  if(!c){
+    c=Math.random().toString(36).slice(2,8).toUpperCase();
+    localStorage.setItem("codigoIndicacao",c);
+  }
+  return c;
+}
 function tick(){
   const agora=new Date();
   let alvo=null;
@@ -145,6 +153,7 @@ function entrar(n){
   n=bonito(n);
   localStorage.setItem("nome",n);
   localStorage.setItem("cpf",cpf.value);
+  meuCodigo();
   document.getElementById("telaLogin").style.display="none";
   document.getElementById("home").style.display="block";
   document.getElementById("ola").innerText="Fala, "+n+"!";
@@ -166,8 +175,7 @@ function cadastrar(){
   entrar(n);
 }
 function compartilhar(){
-  const codigo=(localStorage.getItem("cpf")||"").replace(/\\D/g,"");
-  const link=location.origin+"/?ref="+codigo;
+  const link=location.origin+"/?ref="+meuCodigo();
   const texto="E se 1 corrida pagasse sua diária inteira? Entra aí, R$5 pra concorrer a R$200 no Pix: "+link;
   location.href="https://wa.me/?text="+encodeURIComponent(texto);
 }
