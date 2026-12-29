@@ -65,4 +65,125 @@ button{width:100%;margin-top:12px;background:linear-gradient(180deg,#fb923c,#ea5
 </div>
 <button onclick="participar()">🎟️ PARTICIPAR POR R$ 5</button>
 <div class="feed">
-<h3>🏆 Últ
+<h3>🏆 Últimos ganhadores</h3>
+<div class="janela"><div class="lista" id="ganhadores"></div></div>
+</div>
+</div>
+<script>
+const GANHADORES=[];
+const HORARIOS=[13,20];
+const cpf=document.getElementById("cpf");
+const nome=document.getElementById("nome");
+let participacoes=Number(localStorage.getItem("participacoes")||0);
+function mostrarGanhadores(){
+  const box=document.getElementById("ganhadores");
+  if(!GANHADORES.length){
+    box.innerHTML="<p>Aguardando o primeiro ganhador... pode ser você! 👀</p>";
+    return;
+  }
+  const item=g=>"<p>🏆 <b>"+g.nome.slice(0,4)+"***</b> &nbsp; CPF <b>"+g.cpf.replace(/\\D/g,"").slice(0,3)+".***.***-**</b> &nbsp; R$200 no Pix</p>";
+  const html=GANHADORES.map(item).join("");
+  box.innerHTML=html+html;
+}
+mostrarGanhadores();
+function tick(){
+  const agora=new Date();
+  let alvo=null;
+  for(const h of HORARIOS){
+    const t=new Date(agora);t.setHours(h,0,0,0);
+    if(t>agora){alvo=t;break}
+  }
+  if(!alvo){alvo=new Date(agora);alvo.setDate(alvo.getDate()+1);alvo.setHours(HORARIOS[0],0,0,0)}
+  let s=Math.floor((alvo-agora)/1000);
+  const hh=String(Math.floor(s/3600)).padStart(2,"0");
+  const mm=String(Math.floor(s%3600/60)).padStart(2,"0");
+  const ss=String(s%60).padStart(2,"0");
+  document.getElementById("contagem").innerText=hh+":"+mm+":"+ss;
+}
+tick();setInterval(tick,1000);
+cpf.oninput=()=>{
+  let v=cpf.value.replace(/\\D/g,"").slice(0,11);
+  v=v.replace(/(\\d{3})(\\d)/,"$1.$2").replace(/(\\d{3})(\\d)/,"$1.$2").replace(/(\\d{3})(\\d{1,2})$/,"$1-$2");
+  cpf.value=v;
+};
+function cpfValido(c){
+  c=c.replace(/\\D/g,"");
+  if(c.length!==11||/^(\\d)\\1+$/.test(c))return false;
+  for(let t=9;t<11;t++){
+    let s=0;
+    for(let i=0;i<t;i++)s+=Number(c[i])*(t+1-i);
+    if(((s*10)%11)%10!==Number(c[t]))return false;
+  }
+  return true;
+}
+function erro(t){document.getElementById("msg").innerText=t}
+function bonito(n){return n.charAt(0).toUpperCase()+n.slice(1).toLowerCase()}
+function mostrarVezes(){
+  document.getElementById("vezes").innerText=participacoes>0
+    ?"Você já participou "+participacoes+"x. Boa sorte! 🍀"
+    :"Você ainda não participou hoje.";
+}
+function entrar(n){
+  n=bonito(n);
+  localStorage.setItem("nome",n);
+  localStorage.setItem("cpf",cpf.value);
+  document.getElementById("telaLogin").style.display="none";
+  document.getElementById("home").style.display="block";
+  document.getElementById("ola").innerText="Fala, "+n+"!";
+  mostrarVezes();
+}
+function continuar(){
+  erro("");
+  if(!cpfValido(cpf.value)){erro("CPF inválido, confere aí.");return}
+  const salvoCpf=localStorage.getItem("cpf");
+  const salvoNome=localStorage.getItem("nome");
+  if(salvoCpf===cpf.value&&salvoNome){entrar(salvoNome);return}
+  document.getElementById("passoCpf").style.display="none";
+  document.getElementById("passoNome").style.display="block";
+  nome.focus();
+}
+function cadastrar(){
+  const n=nome.value.trim().split(" ")[0];
+  if(n.length<2){erro("Digita seu primeiro nome aí.");return}
+  entrar(n);
+}
+function participar(){
+  participacoes++;
+  localStorage.setItem("participacoes",participacoes);
+  mostrarVezes();
+  alert("Pagamento vem na próxima etapa. Boa sorte! 🍀");
+}
+</script></body></html>`;
+
+export default {
+  async fetch(request) {
+    const url = new URL(request.url);
+    if (url.pathname === "/.well-known/assetlinks.json") {
+      return Response.json([{
+        relation: ["delegate_permission/common.handle_all_urls"],
+        target: {
+          namespace: "android_app",
+          package_name: "com.warz.play",
+          sha256_cert_fingerprints: ["E5:4E:0E:66:9D:A6:FE:39:D8:80:D9:EB:68:4C:34:B2:D4:1D:4D:06:A1:0B:30:BF:BC:CD:18:37:F7:FC:2D:7F"]
+        }
+      }]);
+    }
+    if (url.pathname === "/manifest.webmanifest") {
+      return Response.json({
+        name: "WARZ - Motors", short_name: "WARZ Motors", id: "/", start_url: "/", scope: "/",
+        display: "standalone", background_color: "#020617", theme_color: "#020617",
+        icons: [
+          { src: "https://www.gstatic.com/images/branding/product/2x/chrome_192dp.png", sizes: "192x192", type: "image/png" },
+          { src: "https://www.gstatic.com/images/branding/product/2x/chrome_512dp.png", sizes: "512x512", type: "image/png" }
+        ]
+      });
+    }
+    if (url.pathname === "/sw.js") {
+      return new Response(
+        "addEventListener('install',e=>skipWaiting());addEventListener('fetch',e=>e.respondWith(fetch(e.request)))",
+        { headers: { "content-type": "application/javascript" } }
+      );
+    }
+    return new Response(HTML, { headers: { "content-type": "text/html;charset=utf-8" } });
+  }
+}
