@@ -17,11 +17,11 @@ header{display:flex;align-items:center;justify-content:space-between;padding:12p
 #players{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:2px 8px 10px}
 .p{display:flex;align-items:center;gap:5px;padding:5px 10px 5px 5px;border:1px solid;border-radius:20px;font-size:13px;background:#020617aa}
 .p i{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px}
-#mapwrap{position:relative;max-width:560px;margin:0 10px;border:1px solid #0891b2;border-radius:16px;overflow:hidden;background:#041e3a;box-shadow:0 0 24px #0891b255}
+#mapwrap{position:relative;max-width:560px;margin:0 10px;border:1px solid #0891b2;border-radius:16px;overflow:hidden;background:#0a3a5f;box-shadow:0 0 24px #0891b255}
 @media(min-width:580px){#mapwrap{margin:auto}}
-#mapwrap img{width:100%;display:block;opacity:.55;filter:invert(65%) sepia(90%) saturate(400%) hue-rotate(165deg) brightness(.8)}
-.pin{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;border:2px solid white;color:white;font-weight:900;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 12px #000;font-size:15px}
-.pin small{position:absolute;top:35px;font-size:9px;color:#e0f2fe;text-shadow:0 1px 3px #000;white-space:nowrap}
+#mapwrap img{width:100%;display:block;opacity:.85;filter:invert(75%) sepia(60%) saturate(300%) hue-rotate(170deg) brightness(1.05)}
+.pin{position:absolute;transform:translate(-50%,-50%);width:27px;height:27px;border-radius:50%;border:2px solid white;color:white;font-weight:900;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px #000a;font-size:13px;z-index:2}
+.pin small{position:absolute;top:28px;font-size:9px;font-weight:bold;color:#fff;text-shadow:0 1px 3px #000,0 0 4px #000;white-space:nowrap}
 #msg{min-height:42px;padding:12px 18px 2px;color:#bae6fd;font-size:15px}
 button{background:linear-gradient(180deg,#fb923c,#ea580c);color:white;border:0;border-radius:14px;padding:15px 34px;font-size:18px;font-weight:900;margin:8px 0 22px;box-shadow:0 4px 18px #ea580c66;cursor:pointer}
 </style></head><body>
@@ -39,9 +39,9 @@ const names=["Você","Rafa","Bia","Leo","Gabi"];
 const faces=["🪖","😎","👩","🧢","🌸"];
 const colors=["#0ea5e9","#f97316","#22c55e","#a855f7","#ef4444"];
 const lands=[
-["Am. Norte",17,30],["Am. Sul",27,72],["Europa",49,27],["África",52,56],
-["Oriente",60,39],["Ásia",73,30],["Oceania",86,73],["Rússia",68,16],
-["Índia",67,48],["China",77,41],["Japão",87,37],["Brasil",36,60]];
+["Canadá",15,24],["EUA",19,40],["Brasil",33,63],["Am. Sul",26,80],
+["Europa",47,27],["África",51,59],["Oriente",59,41],["Rússia",69,19],
+["Índia",66,52],["China",77,41],["Japão",88,36],["Oceania",86,76]];
 let owner=[],troops=[],energy=+localStorage.energy||100,xp=+localStorage.xp||0,playing=false;
 const ranks=["Soldado","Cabo","Sargento","Tenente","Capitão","Major","Coronel","General"];
 function rank(){return ranks[Math.min(ranks.length-1,Math.floor(xp/100))]}
