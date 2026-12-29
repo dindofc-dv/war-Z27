@@ -10,11 +10,13 @@ body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 20%,#0c2
 .logo{font-size:52px;font-weight:900;letter-spacing:5px;color:#22d3ee;text-shadow:0 0 24px #0891b2}
 .logo span{color:#f97316}
 .sub{font-size:22px;font-weight:900;letter-spacing:8px;margin-top:2px}
-.moto{font-size:64px;margin:14px 0 4px}
+.moto{font-size:72px;margin:26px 0 10px}
 .prize{background:linear-gradient(160deg,#f97316,#dc2626);border:3px solid #fbbf24;border-radius:22px;padding:20px 14px;margin:18px 0;box-shadow:0 0 34px #f9731688}
 .prize small{font-weight:900;letter-spacing:2px}
 .prize h1{margin:6px 0;font-size:58px;line-height:1;text-shadow:0 3px 0 #7c2d12}
 .prize p{margin:6px 0;font-weight:700}
+.compara{background:#00000055;border:1px solid #ffffff66;border-radius:14px;padding:12px;margin-top:14px;font-weight:700;line-height:1.7}
+.compara b{color:#22ff88;text-shadow:0 0 10px #22ff88}
 input{width:100%;padding:17px;border-radius:14px;border:2px solid #155e75;background:#0f172acc;color:#fff;font-size:19px;text-align:center;outline:none;margin-top:10px}
 button{width:100%;margin-top:12px;background:linear-gradient(180deg,#fb923c,#ea580c);color:#fff;border:0;border-radius:14px;padding:17px;font-size:19px;font-weight:900;cursor:pointer}
 #msg{min-height:22px;margin-top:12px;color:#fca5a5;font-weight:700}
@@ -28,18 +30,12 @@ button{width:100%;margin-top:12px;background:linear-gradient(180deg,#fb923c,#ea5
 .feed{background:#0f172acc;border:1px solid #155e75;border-radius:18px;padding:16px;margin-top:14px;text-align:left}
 .feed h3{margin:0 0 10px}
 .feed p{margin:8px 0;color:#bae6fd}
-.feed b{color:#fbbf24}
+.feed b{color:#22ff88;text-shadow:0 0 10px #22ff88}
 </style></head><body>
 <div id="telaLogin">
 <div class="logo">WAR<span>Z</span></div>
 <div class="sub">MOTORS</div>
 <div class="moto">🏍️💨</div>
-<div class="prize">
-<small>🔥 SORTEIO NO PIX 🔥</small>
-<h1>R$ 200</h1>
-<p>Entrou, pagou, boa sorte! 🍀</p>
-<p>Participe quantas vezes quiser.</p>
-</div>
 <div id="passoCpf">
 <input id="cpf" inputmode="numeric" placeholder="Digite seu CPF" maxlength="14">
 <button onclick="continuar()">CONTINUAR</button>
@@ -59,13 +55,14 @@ button{width:100%;margin-top:12px;background:linear-gradient(180deg,#fb923c,#ea5
 <div class="prize">
 <small>🔥 SORTEIO NO PIX 🔥</small>
 <h1>R$ 200</h1>
-<p>Entrou, pagou, boa sorte! 🍀</p>
+<p>Rodou o dia todo pra fazer a diária?<br>Aqui R$5 pode virar mais que ela.</p>
+<div class="compara">🏍️ Diária rodando 12h = R$150<br>🎟️ Aqui = <b>R$200 por R$5</b></div>
 <p id="vezes">Você ainda não participou hoje.</p>
 </div>
 <button onclick="participar()">🎟️ PARTICIPAR POR R$ 5</button>
 <div class="feed">
 <h3>🏆 Últimos ganhadores</h3>
-<p>Aguardando o primeiro ganhador... pode ser você! 👀</p>
+<div id="ganhadores"><p>Aguardando o primeiro ganhador... pode ser você! 👀</p></div>
 </div>
 <div class="loc">📍 <b>Localização em tempo real grátis</b><br>Compartilhe com quem você confia e rode tranquilo.</div>
 </div>
