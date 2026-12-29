@@ -14,13 +14,13 @@ body{margin:0;min-height:100vh;background:radial-gradient(600px 400px at 50% -80
 .sub{font-size:16px;font-weight:800;letter-spacing:11px;text-align:center;color:#e2e8f0;text-shadow:0 2px 10px #000;margin-top:4px}
 .fraseLogin{margin:26px 4px 0;text-align:center;font-size:26px;font-weight:900;line-height:1.4;text-shadow:0 3px 14px #000}
 .fraseLogin b{color:#22ff88;text-shadow:0 0 12px #22ff8888}
-#passoCpf,#passoNome{margin-top:auto}
+#passoCpf{margin-top:auto}
 input{width:100%;padding:17px;border-radius:16px;border:1px solid #155e75;background:#070b14d9;color:#fff;font-size:18px;text-align:center;outline:none;margin-top:16px}
 input:focus{border-color:#22d3ee;box-shadow:0 0 16px #0891b288}
 button{width:100%;margin-top:16px;background:linear-gradient(180deg,#fb923c,#ea580c);color:#fff;border:0;border-radius:18px;padding:19px;font-size:19px;font-weight:900;cursor:pointer;box-shadow:0 12px 30px #ea580c66}
 button:active{transform:scale(.98)}
 #msg{min-height:22px;margin-top:12px;color:#fca5a5;font-weight:700;text-align:center;text-shadow:0 2px 8px #000}
-#home,#passoNome{display:none}
+#home{display:none}
 .perfil{display:flex;align-items:center;gap:14px;padding:6px 2px 18px}
 .avatar{width:62px;height:62px;border-radius:50%;border:2px solid #22d3ee;box-shadow:0 0 14px #0891b288;flex-shrink:0;background:url("https://raw.githubusercontent.com/dindofc-dv/war-Z27/main/IMG-20261228-WA0130.webp") center/cover no-repeat}
 .perfil h2{margin:0;font-size:24px}
@@ -38,14 +38,6 @@ button:active{transform:scale(.98)}
 .relogio{margin-top:14px;background:#070b14f2;border:1px solid #22ff8859;border-radius:20px;padding:16px;text-align:center;font-weight:900;font-size:14px;letter-spacing:2px;color:#e2e8f0}
 .relogio span{display:block;font-size:46px;font-weight:900;color:#22ff88;letter-spacing:5px;margin-top:4px;text-shadow:0 0 18px #22ff8873}
 #vezes{margin:14px 2px 2px;font-weight:800;color:#ffe4e6;text-shadow:0 2px 8px #000;text-align:center}
-.numeros{margin-top:18px;background:#0f172a;border:1px solid #22d3ee55;border-radius:24px;padding:20px;text-align:center}
-.numeros h3{margin:0 0 6px;font-size:20px}
-.numeros p{color:#94a3b8;font-weight:700;margin:0}
-#listaNumeros{margin-top:6px}
-.grupoDia{text-align:left;margin-top:16px}
-.grupoDia h4{margin:0 0 10px;color:#7dd3fc;font-size:16px;letter-spacing:1px}
-.grupoDia .chips{display:flex;flex-wrap:wrap;gap:10px}
-.chipNumero{background:#070b14;border:1px solid #22ff8866;color:#22ff88;font-weight:900;font-size:19px;letter-spacing:2px;border-radius:14px;padding:10px 14px;box-shadow:0 0 14px #22ff8822}
 .indica{margin-top:18px;background:#0f172a;border:1px solid #22ff8855;border-radius:24px;padding:20px;text-align:center;box-shadow:0 0 20px #22ff8822}
 .indica h3{margin:0;font-size:21px;line-height:1.35}
 .indica h3 b{color:#22ff88}
@@ -64,7 +56,6 @@ button:active{transform:scale(.98)}
 .caixaSucesso .check{font-size:64px}
 .caixaSucesso h2{margin:10px 0 6px;font-size:28px}
 .caixaSucesso p{color:#cbd5e1;font-weight:700;line-height:1.5;margin:0}
-#numeroSorteado{font-size:44px;font-weight:900;color:#22ff88;letter-spacing:4px;margin:12px 0;text-shadow:0 0 18px #22ff8873}
 </style></head><body>
 <div id="telaLogin">
 <div class="logo">WAR<span>Z</span></div>
@@ -73,11 +64,6 @@ button:active{transform:scale(.98)}
 <div id="passoCpf">
 <input id="cpf" inputmode="numeric" placeholder="Digite seu CPF" maxlength="14">
 <button onclick="continuar()">CONTINUAR</button>
-</div>
-<div id="passoNome">
-<p style="font-weight:700;text-align:center;text-shadow:0 2px 8px #000">Primeira vez aqui?<br>Qual seu primeiro nome?</p>
-<input id="nome" placeholder="Seu primeiro nome" autocomplete="given-name">
-<button onclick="cadastrar()">ENTRAR</button>
 </div>
 <div id="msg"></div>
 </div>
@@ -98,11 +84,6 @@ button:active{transform:scale(.98)}
 <p id="vezes">Você ainda não participou hoje.</p>
 </div>
 <button onclick="participar()">PARTICIPAR POR R$ 5</button>
-<div class="numeros">
-<h3>🎟️ Meus números</h3>
-<p id="semNumero">Você ainda não tem número. Participa aí em cima.</p>
-<div id="listaNumeros"></div>
-</div>
 <div class="indica">
 <h3>Indica um amigo e ganha <b>+1 chance grátis</b></h3>
 <p>Pra cada amigo que entrar pelo seu link e participar do sorteio, você ganha mais 1 número. Sem limite de amigos.</p>
@@ -122,10 +103,8 @@ button:active{transform:scale(.98)}
 <div id="sucesso">
 <div class="caixaSucesso">
 <div class="check">✅</div>
-<h2>Número garantido!</h2>
-<p>Seu número da sorte é</p>
-<div id="numeroSorteado">0000000</div>
-<p>Boa sorte, guerreiro.<br>Resultado sai no horário do relógio.</p>
+<h2>Você está participando, boa sorte!</h2>
+<p>Resultado sai no horário do relógio.</p>
 <button class="btnVerde" onclick="fecharSucesso()">FECHAR</button>
 </div>
 </div>
@@ -133,7 +112,6 @@ button:active{transform:scale(.98)}
 const HORARIOS=[13,20];
 const CODIGO_PIX="00020126580014br.gov.bcb.pix01365dc0c879-6d64-471b-b7a0-9c1f1e37625652040000530398654045.005802BR5925WALLACE ARAUJO RODRIGUES 6015Duque de Caxias6211050726f787963044491";
 const cpf=document.getElementById("cpf");
-const nome=document.getElementById("nome");
 let participacoes=Number(localStorage.getItem("participacoes")||0);
 let timerPix=null;
 const ref=new URLSearchParams(location.search).get("ref");
@@ -177,60 +155,23 @@ function cpfValido(c){
   return true;
 }
 function erro(t){document.getElementById("msg").innerText=t}
-function bonito(n){return n.charAt(0).toUpperCase()+n.slice(1).toLowerCase()}
 function mostrarVezes(){
   document.getElementById("vezes").innerText=participacoes>0
-    ?"Você já tem "+participacoes+" número(s) no sorteio. Boa sorte!"
+    ?"Você já está participando. Boa sorte!"
     :"Você ainda não participou hoje.";
 }
-function gerarNumero(){
-  const n=Math.floor(Math.random()*10000000);
-  return String(n).padStart(7,"0");
-}
-function mostrarNumeros(){
-  let lista=JSON.parse(localStorage.getItem("meusNumeros")||"[]");
-  lista=lista.map(item=>typeof item==="string"
-    ?{numero:item,data:new Date().toLocaleDateString("pt-BR")}
-    :item);
-  localStorage.setItem("meusNumeros",JSON.stringify(lista));
-  document.getElementById("semNumero").style.display=lista.length?"none":"block";
-  const grupos={};
-  lista.forEach(item=>{
-    if(!grupos[item.data])grupos[item.data]=[];
-    grupos[item.data].push(item.numero);
-  });
-  const datas=Object.keys(grupos).reverse();
-  document.getElementById("listaNumeros").innerHTML=datas.map(data=>
-    '<div class="grupoDia"><h4>'+data+'</h4><div class="chips">'
-    +grupos[data].map(n=>'<div class="chipNumero">'+n+'</div>').join("")
-    +'</div></div>'
-  ).join("");
-}
-function entrar(n){
-  n=bonito(n);
-  localStorage.setItem("nome",n);
+function entrar(){
   localStorage.setItem("cpf",cpf.value);
   meuCodigo();
   document.getElementById("telaLogin").style.display="none";
   document.getElementById("home").style.display="block";
-  document.getElementById("ola").innerText="Fala, "+n+"!";
+  document.getElementById("ola").innerText="Fala, Motorista!";
   mostrarVezes();
-  mostrarNumeros();
 }
 function continuar(){
   erro("");
   if(!cpfValido(cpf.value)){erro("CPF inválido, confere aí.");return}
-  const salvoCpf=localStorage.getItem("cpf");
-  const salvoNome=localStorage.getItem("nome");
-  if(salvoCpf===cpf.value&&salvoNome){entrar(salvoNome);return}
-  document.getElementById("passoCpf").style.display="none";
-  document.getElementById("passoNome").style.display="block";
-  nome.focus();
-}
-function cadastrar(){
-  const n=nome.value.trim().split(" ")[0];
-  if(n.length<2){erro("Digita seu primeiro nome aí.");return}
-  entrar(n);
+  entrar();
 }
 function compartilhar(){
   const link=location.origin+"/?ref="+meuCodigo();
@@ -271,15 +212,9 @@ function fecharPix(){
 }
 function jaPaguei(){
   fecharPix();
-  const numero=gerarNumero();
-  const lista=JSON.parse(localStorage.getItem("meusNumeros")||"[]");
-  lista.push({numero:numero,data:new Date().toLocaleDateString("pt-BR")});
-  localStorage.setItem("meusNumeros",JSON.stringify(lista));
-  participacoes=lista.length;
+  participacoes++;
   localStorage.setItem("participacoes",participacoes);
   mostrarVezes();
-  mostrarNumeros();
-  document.getElementById("numeroSorteado").innerText=numero;
   document.getElementById("sucesso").style.display="flex";
 }
 function fecharSucesso(){
