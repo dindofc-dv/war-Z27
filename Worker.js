@@ -56,7 +56,7 @@ function makeIcon(size){
   iv.setUint32(0,size);iv.setUint32(4,size);
   ihdr[8]=8;ihdr[9]=2;
   const parts=[
-    new Uint8Array([137,80,78,71,13,10,26,10]),
+    new Uint8Array([STRIPPED binary array with 8 items]),
     chunk("IHDR",ihdr),chunk("IDAT",idat),chunk("IEND",new Uint8Array(0))
   ];
   const png=new Uint8Array(parts.reduce((s,a)=>s+a.length,0));
@@ -66,6 +66,16 @@ function makeIcon(size){
 export default {
   async fetch(request) {
     const url = new URL(request.url);
+    if (url.pathname === "/.well-known/assetlinks.json") {
+      return Response.json([{
+        relation: ["delegate_permission/common.handle_all_urls"],
+        target: {
+          namespace: "android_app",
+          package_name: "com.warz.play",
+          sha256_cert_fingerprints: ["E5:4E:0E:66:9D:A6:FE:39:D8:80:D9:EB:68:4C:34:B2:D4:1D:4D:06:A1:0B:30:BF:BC:CD:18:37:F7:FC:2D:7F"]
+        }
+      }]);
+    }
     if (url.pathname === "/icon-192.png" || url.pathname === "/icon-512.png") {
       const size = url.pathname.includes("512") ? 512 : 192;
       return new Response(makeIcon(size), { headers: { "content-type": "image/png" } });
