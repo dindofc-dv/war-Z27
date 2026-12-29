@@ -44,10 +44,12 @@ button:active{transform:scale(.98)}
 .indica p{margin:8px 0 0;color:#cbd5e1;font-weight:700;line-height:1.5}
 .indica button{background:linear-gradient(180deg,#22c55e,#15803d);box-shadow:0 10px 26px #16a34a55}
 .rodape{text-align:center;color:#64748b;font-size:13px;margin-top:18px;line-height:1.6}
-#pagamento{display:none;position:fixed;inset:0;background:#070b14f2;z-index:10;padding:40px 22px;text-align:center}
+#pagamento{display:none;position:fixed;inset:0;background:#070b14f2;z-index:10;padding:40px 22px;text-align:center;overflow-y:auto}
 #pagamento h2{font-size:26px;margin:0}
 #tempoPix{font-size:64px;font-weight:900;color:#22ff88;letter-spacing:4px;margin:14px 0}
 #pagamento p{color:#cbd5e1;font-weight:700;line-height:1.5}
+#msgPix{min-height:24px;color:#22ff88;font-weight:900}
+.btnVerde{background:linear-gradient(180deg,#22c55e,#15803d);box-shadow:0 10px 26px #16a34a55}
 .cancelar{background:none;box-shadow:none;color:#94a3b8}
 </style></head><body>
 <div id="telaLogin">
@@ -92,12 +94,15 @@ button:active{transform:scale(.98)}
 <div id="pagamento">
 <h2>Paga o Pix pra garantir sua vaga</h2>
 <div id="tempoPix">02:00</div>
-<p>O QR Code entra aqui na próxima etapa.<br>Pagou, tá concorrendo aos R$200.</p>
+<p>Toca no botão, abre seu banco e cola em <b>Pix copia e cola</b>.<br>Valor: <b>R$5,00</b></p>
+<button class="btnVerde" onclick="copiarPix()">COPIAR CÓDIGO PIX</button>
+<p id="msgPix"></p>
 <button onclick="jaPaguei()">JÁ PAGUEI</button>
 <button class="cancelar" onclick="fecharPix()">Cancelar</button>
 </div>
 <script>
 const HORARIOS=[13,20];
+const CODIGO_PIX="00020126580014br.gov.bcb.pix01365dc0c879-6d64-471b-b7a0-9c1f1e37625652040000530398654045.005802BR5925WALLACE ARAUJO RODRIGUES 6015Duque de Caxias6211050726f787963044491";
 const cpf=document.getElementById("cpf");
 const nome=document.getElementById("nome");
 let participacoes=Number(localStorage.getItem("participacoes")||0);
@@ -181,6 +186,7 @@ function compartilhar(){
 }
 function participar(){
   document.getElementById("pagamento").style.display="block";
+  document.getElementById("msgPix").innerText="";
   let s=120;
   const el=document.getElementById("tempoPix");
   el.innerText="02:00";
@@ -190,6 +196,21 @@ function participar(){
     el.innerText=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
     if(s<=0){fecharPix();alert("Tempo esgotado. Clica em participar de novo.")}
   },1000);
+}
+async function copiarPix(){
+  const msg=document.getElementById("msgPix");
+  try{
+    await navigator.clipboard.writeText(CODIGO_PIX);
+    msg.innerText="Código copiado! Abre seu banco e cola no Pix copia e cola.";
+  }catch(e){
+    const ta=document.createElement("textarea");
+    ta.value=CODIGO_PIX;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    ta.remove();
+    msg.innerText="Código copiado! Abre seu banco e cola no Pix copia e cola.";
+  }
 }
 function fecharPix(){
   clearInterval(timerPix);
