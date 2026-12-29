@@ -4,6 +4,8 @@ export default {
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>WARZ</title>
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#0c2a4d,#020617 65%);color:#e0f2fe;font-family:Arial,sans-serif;text-align:center;min-height:100vh}
 header{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid #155e75;background:#020617cc}
@@ -17,36 +19,51 @@ header{display:flex;align-items:center;justify-content:space-between;padding:12p
 #players{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:2px 8px 10px}
 .p{display:flex;align-items:center;gap:5px;padding:5px 10px 5px 5px;border:1px solid;border-radius:20px;font-size:13px;background:#020617aa}
 .p i{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px}
-#mapwrap{position:relative;max-width:560px;margin:0 10px;border:1px solid #0891b2;border-radius:16px;overflow:hidden;background:#0a3a5f;box-shadow:0 0 24px #0891b255}
+#mapwrap{max-width:560px;margin:0 10px;border:1px solid #0891b2;border-radius:16px;overflow:hidden;background:#06283f;box-shadow:0 0 24px #0891b255}
 @media(min-width:580px){#mapwrap{margin:auto}}
-#mapwrap img{width:100%;display:block;opacity:.85;filter:invert(75%) sepia(60%) saturate(300%) hue-rotate(170deg) brightness(1.05)}
-.pin{position:absolute;transform:translate(-50%,-50%);width:27px;height:27px;border-radius:50%;border:2px solid white;color:white;font-weight:900;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px #000a;font-size:13px;z-index:2}
-.pin small{position:absolute;top:28px;font-size:9px;font-weight:bold;color:#fff;text-shadow:0 1px 3px #000,0 0 4px #000;white-space:nowrap}
+svg{width:100%;display:block}
+.land{fill:#14532d;fill:#155e75;stroke:#38bdf8;stroke-width:.4}
+.terr{stroke:#fff;stroke-width:1.2;cursor:pointer}
+.badge{fill:#020617;stroke:#fff;stroke-width:1.5}
+.tnum{fill:#fff;font-size:15px;font-weight:900;text-anchor:middle;pointer-events:none}
+.tname{fill:#fff;font-size:11px;font-weight:bold;text-anchor:middle;paint-order:stroke;stroke:#000;stroke-width:3px;pointer-events:none}
 #msg{min-height:42px;padding:12px 18px 2px;color:#bae6fd;font-size:15px}
 button{background:linear-gradient(180deg,#fb923c,#ea580c);color:white;border:0;border-radius:14px;padding:15px 34px;font-size:18px;font-weight:900;margin:8px 0 22px;box-shadow:0 4px 18px #ea580c66;cursor:pointer}
 </style></head><body>
 <header><div class="avatar">🪖</div><div class="logo">WAR<span>Z</span></div><div style="font-size:20px">⚙️</div></header>
 <div id="hud"></div>
 <div id="players"></div>
-<div id="mapwrap">
-<img src="https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg">
-<div id="pins"></div>
-</div>
-<div id="msg">Aperte Nova batalha e toque num território inimigo no mapa.</div>
+<div id="mapwrap"><svg id="map" viewBox="0 0 1000 520"></svg></div>
+<div id="msg">Carregando mapa...</div>
 <button onclick="newGame()">⚔️ Nova batalha · 10⚡</button>
 <script>
 const names=["Você","Rafa","Bia","Leo","Gabi"];
 const faces=["🪖","😎","👩","🧢","🌸"];
-const colors=["#0ea5e9","#f97316","#22c55e","#a855f7","#ef4444"];
+const colors=["#0284c7","#ea580c","#16a34a","#9333ea","#dc2626"];
 const lands=[
-["Canadá",15,24],["EUA",19,40],["Brasil",33,63],["Am. Sul",26,80],
-["Europa",47,27],["África",51,59],["Oriente",59,41],["Rússia",69,19],
-["Índia",66,52],["China",77,41],["Japão",88,36],["Oceania",86,76]];
-let owner=[],troops=[],energy=+localStorage.energy||100,xp=+localStorage.xp||0,playing=false;
+["Canadá","124",-106,57],["EUA","840",-98,39],["Brasil","076",-52,-10],["Argentina","032",-64,-35],
+["França","250",2,47],["Nigéria","566",8,10],["Arábia","682",45,24],["Rússia","643",95,62],
+["Índia","356",79,22],["China","156",105,35],["Japão","392",138,38],["Austrália","036",134,-25]];
+let owner=[],troops=[],energy=+localStorage.energy||100,xp=+localStorage.xp||0,playing=false,paths={},proj;
 const ranks=["Soldado","Cabo","Sargento","Tenente","Capitão","Major","Coronel","General"];
 function rank(){return ranks[Math.min(ranks.length-1,Math.floor(xp/100))]}
 function save(){localStorage.energy=energy;localStorage.xp=xp}
 function msg(t){document.getElementById("msg").innerText=t}
+async function loadMap(){
+ const world=await (await fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json")).json();
+ const countries=topojson.feature(world,world.objects.countries).features;
+ proj=d3.geoNaturalEarth1().fitSize([1000,520],{type:"Sphere"});
+ const path=d3.geoPath(proj);
+ const svg=d3.select("#map");
+ svg.selectAll("path").data(countries).join("path")
+  .attr("d",path)
+  .attr("class",d=>lands.some(l=>l[1]==d.id)?"terr":"land")
+  .attr("id",d=>"c"+d.id)
+  .on("click",(e,d)=>{let i=lands.findIndex(l=>l[1]==d.id);if(i>=0)attack(i)});
+ svg.append("g").attr("id","labels");
+ owner=lands.map((_,i)=>i%5);troops=lands.map(()=>3);draw();
+ msg("Aperte Nova batalha e toque num país inimigo no mapa.");
+}
 function draw(){
  document.getElementById("hud").innerHTML=
  '<div class="card">⚡ Energia '+energy+'/100<div class="bar"><div style="width:'+energy+'%"></div></div></div>'+
@@ -54,14 +71,22 @@ function draw(){
  '<div class="card">🌎 Territórios<br><b>'+owner.filter(o=>o==0).length+'/12</b></div>';
  document.getElementById("players").innerHTML=names.map((n,i)=>
   '<div class="p" style="border-color:'+colors[i]+'"><i style="background:'+colors[i]+'">'+faces[i]+'</i>'+n+" · "+owner.filter(o=>o==i).length+"</div>").join("");
- document.getElementById("pins").innerHTML=lands.map((l,i)=>
-  '<div class="pin" onclick="attack('+i+')" style="left:'+l[1]+'%;top:'+l[2]+'%;background:'+colors[owner[i]]+'">'+troops[i]+'<small>'+l[0]+'</small></div>').join("");
+ lands.forEach((l,i)=>{let el=document.getElementById("c"+l[1]);if(el)el.setAttribute("fill",colors[owner[i]])});
+ if(proj){
+  let g=document.getElementById("labels");
+  g.innerHTML=lands.map((l,i)=>{
+   let p=proj([l[2],l[3]]);
+   return '<circle class="badge" cx="'+p[0]+'" cy="'+p[1]+'" r="14"/>'+
+   '<text class="tnum" x="'+p[0]+'" y="'+(p[1]+5)+'">'+troops[i]+'</text>'+
+   '<text class="tname" x="'+p[0]+'" y="'+(p[1]+30)+'">'+l[0]+'</text>';
+  }).join("");
+ }
 }
 function newGame(){
  if(energy<10){msg("Sem energia. Volte depois ou vire VIP.");return}
  energy-=10;playing=true;
  owner=lands.map((_,i)=>i%5);troops=lands.map(()=>3);
- save();draw();msg("Batalha começou! Toque num pino inimigo no mapa.");
+ save();draw();msg("Batalha começou! Toque num país inimigo pra atacar.");
 }
 function attack(i){
  if(!playing){msg("Aperte Nova batalha primeiro.");return}
@@ -69,7 +94,7 @@ function attack(i){
  let mine=Math.max(...troops.filter((_,j)=>owner[j]==0));
  let a=1+Math.floor(Math.random()*6)+Math.floor(mine/3);
  let d=1+Math.floor(Math.random()*6)+Math.floor(troops[i]/3);
- if(a>d){owner[i]=0;troops[i]=2;xp+=20;msg("⚔️ Você tomou "+lands[i][0]+"! Dado "+a+" x "+d+" · +20 XP")}
+ if(a>d){owner[i]=0;troops[i]=2;xp+=20;msg("⚔️ Você capturou "+lands[i][0]+"! Dado "+a+" x "+d+" · +20 XP")}
  else{troops[i]++;msg("🛡️ "+names[owner[i]]+" defendeu "+lands[i][0]+". Dado "+a+" x "+d)}
  save();draw();if(!check())setTimeout(bot,800);
 }
@@ -79,7 +104,7 @@ function bot(){
  if(!enemies.length||!mine.length)return;
  let target=mine[Math.floor(Math.random()*mine.length)];
  let from=enemies[Math.floor(Math.random()*enemies.length)];
- if(Math.random()<0.45){owner[target]=owner[from];troops[target]=2;msg("🚨 "+names[owner[target]]+" tomou "+lands[target][0]+" de você!")}
+ if(Math.random()<0.45){owner[target]=owner[from];troops[target]=2;msg("🚨 "+names[owner[target]]+" capturou "+lands[target][0]+" de você!")}
  else msg(names[owner[from]]+" tentou atacar e falhou.");
  draw();check();
 }
@@ -89,7 +114,7 @@ function check(){
  if(mine==0){playing=false;draw();msg("Você perdeu todos os territórios. Tente outra batalha.");return true}
  return false;
 }
-owner=lands.map((_,i)=>i%5);troops=lands.map(()=>3);draw();
+loadMap();
 </script></body></html>`,{headers:{"content-type":"text/html;charset=utf-8"}});
   }
 }
